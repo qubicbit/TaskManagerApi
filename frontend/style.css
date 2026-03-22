@@ -1,0 +1,237 @@
+/* ============================
+   GLOBALT
+============================ */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: #050505;
+    color: #fff;
+}
+
+/* Centrerad huvudtitel */
+#main-title {
+    text-align: center;
+    font-size: 38px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    color: #1e63ad;
+}
+
+/* Sektionstitlar */
+h2 {
+    color: #1e63ad;
+    margin-bottom: 10px;
+}
+
+/* ============================
+   LAYOUT
+============================ */
+#layout {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 70px;
+    padding: 20px 60px;
+}
+
+/* Vänsterkolumnen */
+#left-side {
+    flex: 0 0 520px;
+}
+
+/* Högerkolumnen (3D-animation) */
+#right-side {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    width: 350px;
+    height: 350px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ============================
+   FEEDBACK
+============================ */
+#feedback {
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+#feedback.success {
+    background: #0a4;
+}
+
+#feedback.error {
+    background: #a00;
+}
+
+/* ============================
+   INPUTS
+============================ */
+#title-input,
+#desc-input,
+#edit-title,
+#edit-desc {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 6px;
+    border-radius: 6px;
+    border: 1px solid #333;
+    background: #111;
+    color: #fff;
+    transition: border 0.2s ease, background 0.2s ease;
+}
+
+/* Live validation highlight */
+input.error {
+    border: 1px solid #ff4d4d;
+    background-color: #2a0000;
+}
+
+input.valid {
+    border: 1px solid #00cc66;
+    background-color: #002a11;
+}
+
+/* Inline error messages */
+.error-msg {
+    color: #ff4d4d;
+    font-size: 13px;
+    margin-bottom: 10px;
+    min-height: 18px;
+}
+
+/* ============================
+   KNAPPAR
+============================ */
+button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #4da3ff;
+    color: #000;
+    font-weight: bold;
+    transition: background 0.2s ease, opacity 0.2s ease;
+}
+
+button:hover {
+    background: #6bb6ff;
+}
+
+/* Disabled Create-knapp */
+#create-btn:disabled {
+    background: #444;
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* ============================
+   TASK LISTA
+============================ */
+#task-actions {
+    margin: 10px 0 20px 0;
+}
+
+.task {
+    width: 100%;
+    margin: 14px 0;
+    padding: 10px;
+    background: #0b0b0b;
+    border: 1px solid #2a2a2a;
+    border-radius: 10px;
+
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.task:hover {
+    background: #00f80c2b;
+    transform: translateY(-2px);
+}
+
+.task-title {
+    font-size: 19px;
+    font-weight: 600;
+    color: #d9dbd7e7;
+}
+
+.task-desc {
+    font-size: 14px;
+    color: #cfcfcfa1;
+    opacity: 0.9;
+    margin-top: 3px;
+}
+
+.task input[type="checkbox"] {
+    transform: scale(1);
+    margin-top: 4px;
+    cursor: pointer;
+}
+
+/* ============================
+   3D CANVAS
+============================ */
+#shapeCanvas {
+    width: 350px;
+    height: 350px;
+    display: block;
+    border: none;
+    border-radius: 8px;
+}
+
+/* ============================
+   MODAL (Edit Task)
+============================ */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    animation: fadeIn 0.2s ease;
+}
+
+.modal-content {
+    background: #111;
+    padding: 20px;
+    border-radius: 10px;
+    width: 300px;
+    border: 1px solid #333333;
+    animation: popIn 0.2s ease;
+}
+
+.cancel-btn {
+    background: #444;
+    color: #fff;
+}
+
+.cancel-btn:hover {
+    background: #666;
+}
+
+/* Modal animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes popIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}

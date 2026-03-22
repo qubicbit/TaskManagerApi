@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager Frontend</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+
+<body>
+
+    <h1 id="main-title">Task Manager</h1>
+
+    <div id="layout">
+
+        <!-- LEFT SIDE -->
+        <div id="left-side">
+            <div id="feedback"></div>
+
+            <div id="create-task">
+                <h2>Create New Task</h2>
+
+                <input id="title-input" type="text" placeholder="Title">
+                <div id="title-error" class="error-msg"></div>
+
+                <input id="desc-input" type="text" placeholder="Description">
+                <div id="desc-error" class="error-msg"></div>
+
+                <button id="create-btn" onclick="createTask()">Create</button>
+            </div>
+
+            <h2>All Tasks</h2>
+
+            <div id="task-actions">
+                <button onclick="deleteSelected()">Delete Selected</button>
+                <button onclick="editSelected()">Edit Selected</button>
+            </div>
+
+            <div id="task-container"></div>
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div id="right-side">
+            <canvas id="shapeCanvas"></canvas>
+        </div>
+
+    </div>
+
+    <!-- Edit Task Modal -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <h2>Edit Task</h2>
+
+            <input id="edit-title" type="text" placeholder="Title">
+            <div id="edit-title-error" class="error-msg"></div>
+
+            <input id="edit-desc" type="text" placeholder="Description">
+            <div id="edit-desc-error" class="error-msg"></div>
+
+            <button id="save-edit-btn">Save</button>
+            <button id="close-modal-btn" class="cancel-btn">Cancel</button>
+        </div>
+    </div>
+
+<!-- Delete Confirmation Modal -->
+<div id="delete-modal" class="modal">
+    <div class="modal-content">
+        <h2>Delete Tasks</h2>
+        <p id="delete-message">Are you sure?</p>
+
+        <button id="confirm-delete-btn" style="background:#a00; color:white;">Delete</button>
+        <button id="cancel-delete-btn" class="cancel-btn">Cancel</button>
+    </div>
+</div>
+
+
+    <script src="app.js"></script>
+
+    <script>
+    const canvas = document.getElementById("shapeCanvas");
+    const renderer = new THREE.WebGLRenderer({ canvas });
+    renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+    renderer.setPixelRatio(0.75);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x000000);
+
+    const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 1000);
+    camera.position.z = 5;
+
+    const geo = new THREE.TorusKnotGeometry(1, 0.3, 64, 16);
+    const mat = new THREE.MeshBasicMaterial({ color: 0x464a4a, wireframe: true });
+    const mesh = new THREE.Mesh(geo, mat);
+    scene.add(mesh);
+
+    function animate() {
+        requestAnimationFrame(animate);
+        mesh.rotation.x += 0.01;
+        mesh.rotation.y += 0.01;
+        renderer.render(scene, camera);
+    }
+
+    animate();
+    </script>
+
+</body>
+</html>

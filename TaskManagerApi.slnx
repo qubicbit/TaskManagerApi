@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="frontend/frontend.csproj" Id="00714d05-8251-4abe-b1f7-87bed9735174">
+    <Build Solution="Debug|*" Project="false" />
+  </Project>
+  <Project Path="TaskManagerApi/TaskManagerApi.csproj" />
+</Solution>
